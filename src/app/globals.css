@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* KaTeX stylesheet */
+@import "katex/dist/katex.min.css";
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9fafb;
+  --foreground: #111827;
 }
 
 @theme inline {
@@ -12,15 +15,27 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Print-specific styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+
+  /* Prevent page breaks inside questions */
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+
+  /* Ensure KaTeX renders properly in print */
+  .katex {
+    font-size: 1em !important;
+  }
 }
